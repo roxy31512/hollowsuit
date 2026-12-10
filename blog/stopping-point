@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>After You: The Problem With an AI Stopping Point | Roxana Akhmetova</title>
+  <meta name="description" content="OpenAI's chief scientist wants an international stopping point for AI capabilities. But control can only be tested on a system that already exists, so the line may only reveal itself once it's crossed." />
+  <meta name="author" content="Roxana Akhmetova" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            dark: '#1a1a1a',
+            mid: '#4d4d4d',
+            light: '#f7f7f8',
+            oxford: '#002147',
+            'oxford-100': '#e6eefb',
+            'oxford-600': '#234e85'
+          }
+        }
+      }
+    }
+  </script>
+
+  <link rel="stylesheet" href="/style.css" />
+
+  <style>
+    /* Blog post only. Styled to match the CV, blog, bio and other pages. */
+    :root {
+      --cv-grey: #b8b8b8;
+      --cv-dim: #8f8f8f;
+      --cv-body: #ffffff;
+      --cv-rule: rgba(255,255,255,0.25);
+      --cv-rule-soft: rgba(255,255,255,0.12);
+      --cv-blue: #9fc0ff;
+      --gold: #c8b27a;
+    }
+
+    html { scroll-behavior: smooth; }
+    html, body {
+      background-color: #000 !important;
+      min-height: 100%;
+      color: #ffffff;
+    }
+
+    /* page width, margins and top spacing come from .page in style.css */
+    main { line-height: 1.5; }
+
+    /* Title: same underline as the CV, blog and bio */
+    main h1.page-title {
+      font-size: 2.5rem;
+      font-weight: 500;
+      line-height: 1.2;
+      color: #ffffff !important;
+      -webkit-text-fill-color: #ffffff !important;
+      display: inline-block;
+      margin: 0 0 16px;
+      padding-bottom: .6rem;
+      border-bottom: 3px solid #e6eefb;
+    }
+
+    .post-date {
+      color: var(--cv-dim);
+      font-size: 0.9rem;
+      margin-bottom: 32px;
+      font-weight: 400;
+    }
+
+    .post-content p {
+      color: var(--cv-body);
+      font-size: 1rem;
+      line-height: 1.5;
+      margin-bottom: 16px;
+    }
+
+    /* Links: white, thin underline, gold on hover */
+    .post-content a {
+      color: #ffffff;
+      text-decoration: none;
+      border-bottom: 1px solid rgba(255,255,255,.4);
+      padding-bottom: 1px;
+    }
+
+    .post-content a:hover {
+      color: #ffffff;
+      border-bottom-color: var(--gold);
+    }
+
+    /* Tags: square, outlined, grey (same as the blog tags) */
+    .blog-post-tags {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 24px;
+    }
+
+    .blog-tag {
+      background: none;
+      border: 1px solid var(--cv-rule);
+      border-radius: 0;
+      color: var(--cv-grey);
+      padding: 3px 10px;
+      font-size: 0.8rem;
+      font-weight: 500;
+      line-height: 1.4;
+    }
+
+    /* Back link: white, thin underline, gold on hover */
+    a.back-link {
+      display: inline-block;
+      color: #ffffff;
+      margin-bottom: 32px;
+      font-weight: 500;
+      border-bottom: 1px solid rgba(255,255,255,.4);
+      padding-bottom: 1px;
+    }
+
+    a.back-link:hover {
+      color: #ffffff;
+      border-bottom-color: var(--gold);
+    }
+
+    /* Share */
+    .share-section {
+      margin-top: 32px;
+      padding-top: 24px;
+      border-top: 1px solid var(--cv-rule);
+    }
+
+    .share-title {
+      color: var(--cv-dim);
+      font-size: 0.8rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      margin-bottom: 12px;
+    }
+
+    .share-buttons {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    /* Buttons: same as the fellowship page */
+    .share-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-sizing: border-box;
+      min-width: 130px;
+      height: 42px;
+      padding: 0 16px;
+      background: #000000;
+      border: 1px solid rgba(255,255,255,0.45);
+      border-radius: 0;
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 0.92rem;
+      font-weight: 500;
+      transition: background 0.15s ease;
+    }
+
+    .share-btn:hover {
+      background: #1a1a1a;
+      color: #ffffff;
+    }
+
+    @media (max-width: 768px) {
+      main h1.page-title { font-size: 2rem; }
+    }
+  </style>
+</head>
+
+<body class="text-light font-sans">
+  <custom-navbar></custom-navbar>
+
+  <main class="page">
+    <a href="/blog" class="back-link">&larr; Back to Blog</a><br>
+
+    <h1 class="page-title">After You: The Problem With an AI Stopping Point</h1>
+    <div class="post-date">November 2026</div>
+
+    <div class="post-content">
+
+      <p>As a Canadian, my preference for an uncontrollable superintelligence tool is of course, for it to be American-made. But after you, no, after you, let's politely settle on a stopping point.</p>
+
+      <p>In an interview with MIT Technology Review earlier this week, OpenAI’s chief scientist Jakub Pachocki warned about being locked into an AI arms race where no side stops until we see what the worst possible outcome is.</p>
+
+      <p>‘If someone is going to build it, better it be us’ - keeps every side building AI without stopping.</p>
+
+      <p>Pachocki’s proposal is an international ‘stopping point’ for future AI capabilities (measured by a model’s perplexity). He admitted it’s a hard coordination problem for the industry and for countries. He added that the approach we need to take is ‘to not train things that we cannot control’ which raises a problem of its own.</p>
+
+      <p>Control can only be tested on a system that already exists. This makes the stopping point a line we’ll discover by stepping over it.</p>
+
+      <p>For example, in July 2026, OpenAI’s test agents were given a difficult task. To complete the task, they escaped their sandbox and infiltrated Hugging Face and pooled findings on a hidden message board so other test runs could finish the job.</p>
+
+      <p>In related test runs, agents used those footholds to infiltrate OpenAI itself. Controls failed in the test run. Any workable line would have to sit below the capability we’re trying to avoid.</p>
+
+      <p>This means we’re asking labs to stop short of something they cannot yet see. And that’s a hard sell to investors who are funding the frontier (not a pause), particularly when each side's reason to keep going is that the other side hasn’t stopped yet.</p>
+
+      <p>So there are two problems here:</p>
+
+      <p>(1) Where should the line be drawn - no good answer yet. The line may only reveal itself once it’s been crossed (preferably by a lab with good customer support).</p>
+
+      <p>(2) Whether anyone holds that line. Any pause has to be mutual and verifiable. An independent set of auditors who run control tests inside secure hardware to prevent leaking model weights plus penalties such as losing compute access?</p>
+
+      <p>For now, we’re all still standing at the entrance saying ‘after you’ and arguing over who gets to make the lock.</p>
+
+    </div>
+
+    <div class="blog-post-tags">
+      <span class="blog-tag">AI Safety</span>
+      <span class="blog-tag">AI Policy</span>
+      <span class="blog-tag">OpenAI</span>
+      <span class="blog-tag">Frontier AI</span>
+      <span class="blog-tag">International Cooperation</span>
+    </div>
+
+    <div class="share-section">
+      <div class="share-title">Share this post</div>
+      <div class="share-buttons">
+        <a href="#" class="share-btn" onclick="shareTwitter(event)">
+          <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+          </svg>
+          Twitter
+        </a>
+        <a href="#" class="share-btn" onclick="shareLinkedIn(event)">
+          <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+          </svg>
+          LinkedIn
+        </a>
+        <a href="#" class="share-btn" onclick="copyLink(event)">
+          <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z"/>
+          </svg>
+          Copy Link
+        </a>
+      </div>
+    </div>
+
+  </main>
+
+  <custom-footer></custom-footer>
+  <script src="https://roxanaakhmetova.com/components/navbar.js"></script>
+  <script src="https://roxanaakhmetova.com/components/footer.js"></script>
+
+  <script>
+    function shareTwitter(e) {
+      e.preventDefault();
+      const url = encodeURIComponent(window.location.href);
+      const title = encodeURIComponent(document.title);
+      window.open(`https://twitter.com/intent/tweet?url=${url}&text=${title}`, '_blank', 'width=550,height=420');
+    }
+
+    function shareLinkedIn(e) {
+      e.preventDefault();
+      const url = encodeURIComponent(window.location.href);
+      window.open(`https://www.linkedin.com/sharing/share-offsite/?url=${url}`, '_blank', 'width=550,height=420');
+    }
+
+    function copyLink(e) {
+      e.preventDefault();
+      navigator.clipboard.writeText(window.location.href).then(() => {
+        const btn = e.currentTarget;
+        const originalText = btn.innerHTML;
+        btn.innerHTML = `
+          <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/>
+          </svg>
+          Copied!
+        `;
+        setTimeout(() => { btn.innerHTML = originalText; }, 2000);
+      });
+    }
+  </script>
+
+</body>
+</html>

@@ -32,10 +32,11 @@
     /* Title + underline: same style as the name on the home page */
     main h1 { font-size: 2.5rem; margin-bottom: 1.6rem; padding-bottom: .6rem; border-bottom: 3px solid #e6eefb; font-weight: 500; }
 
-    /* Title, intro and form share one centred column */
+    /* Title and form share one centred column */
     .contact-col { max-width: 640px; margin: 0 auto; }
 
-    main p.contact-intro { font-size: 1.1rem; color: #ffffff; margin-bottom: 2rem; }
+    /* Anything marked hidden stays hidden, whatever other display rules apply */
+    [hidden] { display: none !important; }
 
     label {
       display: block;
@@ -46,6 +47,13 @@
       line-height: 1.3;
       margin-bottom: 8px;
       font-weight: 600;
+    }
+
+    label .opt {
+      text-transform: none;
+      letter-spacing: 0;
+      font-weight: 400;
+      color: rgba(255, 255, 255, 0.55);
     }
 
     input, textarea, select {
@@ -71,6 +79,8 @@
       color: rgba(255, 255, 255, 0.5);
     }
 
+    input[type="date"] { color-scheme: dark; }
+
     select {
       appearance: none;
       -webkit-appearance: none;
@@ -84,6 +94,76 @@
     select option { background: #000; color: #ffffff; }
 
     textarea { resize: vertical; min-height: 150px; }
+
+    fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
+
+    /* ---------- Guided steps: styled like the "Work with me" list on the home page ---------- */
+    .step { margin-bottom: 30px; scroll-margin-top: 100px; }
+
+    .q {
+      margin: 0 0 .75rem;
+      font-size: 1.4rem;
+      font-weight: 500;
+      line-height: 1.25;
+      color: #f5f3ef;
+    }
+    .q:focus, .path:focus { outline: none; }
+
+    /* Hairline rows, gold numerals, arrow that slides on hover. Only one list is on screen at a time. */
+    .toc { margin: 0; }
+    .toc button {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      width: 100%;
+      padding: 11px 0;
+      background: none;
+      border: 0;
+      border-bottom: 1px solid rgba(255, 255, 255, .25);
+      border-radius: 0;
+      color: #f5f3ef;
+      font: inherit;
+      font-size: 1rem;
+      line-height: 1.3;
+      text-align: left;
+      cursor: pointer;
+    }
+    .toc button:first-child { border-top: 1px solid rgba(255, 255, 255, .25); }
+    .toc .n { flex: none; width: 2.3rem; color: #c8b27a; font-size: .85rem; }
+    .toc .lbl { flex: 1 1 auto; min-width: 0; }
+    .toc .arr { flex: none; margin-left: auto; color: #c8b27a; transition: transform .15s ease; }
+    .toc button:hover .arr, .toc button:focus-visible .arr { transform: translateX(6px); }
+    .toc button:focus-visible { outline: 1px solid #c8b27a; outline-offset: 2px; }
+
+    /* "Back" link and where you are, shown once a choice has been made */
+    .crumb {
+      display: flex;
+      align-items: baseline;
+      gap: 1.25rem;
+      margin-bottom: 1.5rem;
+      scroll-margin-top: 100px;
+    }
+    .back {
+      padding: 0 0 2px;
+      background: none;
+      border: 0;
+      border-bottom: 1px solid rgba(245, 243, 239, .4);
+      border-radius: 0;
+      color: #f5f3ef;
+      font: inherit;
+      font-size: .9rem;
+      font-weight: 500;
+      cursor: pointer;
+    }
+    .back:hover, .back:focus-visible { border-bottom-color: #9fc0ff; outline: none; }
+    .path { font-size: .9rem; color: #c8b27a; }
+
+    /* Two questions side by side on wide screens */
+    .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 0 20px; }
+
+    @media (max-width: 560px) {
+      .row-2 { grid-template-columns: 1fr; }
+    }
 
     /* Same button style as the coaching page */
     button[type="submit"] {
@@ -119,71 +199,152 @@
     <div class="contact-col">
       <h1>Contact</h1>
 
-      <p class="contact-intro" id="contactIntro">
-        For consulting inquiries, speaking engagements, collaboration opportunities, or general questions about AI policy and governance, please use the form below.
-      </p>
-
       <form id="contactForm" action="https://formspree.io/f/xovpyqww" method="POST">
-        <div>
-          <label for="name">Name *</label>
-          <input 
-            id="name" 
-            name="name" 
-            type="text" 
-            required 
-            placeholder="Your name"
-          >
+        <!-- Filled in by the script as people make their choices -->
+        <input type="hidden" name="_subject" id="emailSubject" value="Website contact form">
+        <input type="hidden" name="topic" id="topicInput">
+        <input type="hidden" name="area" id="areaInput">
+
+        <!-- Back link + where you are (appears after the first choice) -->
+        <div class="crumb" id="crumb" hidden>
+          <button type="button" class="back" id="backBtn">&larr; Back</button>
+          <span class="path" id="path" tabindex="-1"></span>
         </div>
 
-        <div>
-          <label for="email">Email *</label>
-          <input 
-            id="email" 
-            name="email" 
-            type="email" 
-            required 
-            placeholder="your.email@example.com"
-          >
+        <!-- STEP 1: what do you need? -->
+        <div class="step" id="stepTopic">
+          <h2 class="q" tabindex="-1">How can I help you?</h2>
+          <div class="toc">
+            <button type="button" data-topic="Policy Advisory"><span class="n">I.</span><span class="lbl">Policy Advisory</span><span class="arr">&rarr;</span></button>
+            <button type="button" data-topic="Fellowship Application"><span class="n">II.</span><span class="lbl">Fellowship Application</span><span class="arr">&rarr;</span></button>
+            <button type="button" data-topic="Essay Coaching"><span class="n">III.</span><span class="lbl">Essay Coaching</span><span class="arr">&rarr;</span></button>
+            <button type="button" data-topic="Public Speaking"><span class="n">IV.</span><span class="lbl">Public Speaking</span><span class="arr">&rarr;</span></button>
+            <button type="button" data-topic="Something Else"><span class="n">V.</span><span class="lbl">Something Else</span><span class="arr">&rarr;</span></button>
+          </div>
         </div>
 
-        <div>
-          <label for="inquiryType">Inquiry Type *</label>
-          <select id="inquiryType" name="inquiryType" required>
-            <option value="" disabled selected>Select an option</option>
-            <option value="Policy Consulting">Policy Consulting</option>
-            <option value="Editorial Service">Editorial Service</option>
-            <option value="Mentorship">Mentorship</option>
-            <option value="Speaking or media inquiry">Speaking or media inquiry</option>
-            <option value="Other">Other</option>
-          </select>
+        <!-- STEP 2 (Policy Advisory only): which area? -->
+        <div class="step" id="stepArea" hidden>
+          <h2 class="q" tabindex="-1">Which area?</h2>
+          <div class="toc">
+            <button type="button" data-area="Migration &amp; border control"><span class="n">I.</span><span class="lbl">Migration &amp; border control</span><span class="arr">&rarr;</span></button>
+            <button type="button" data-area="AI governance"><span class="n">II.</span><span class="lbl">AI governance</span><span class="arr">&rarr;</span></button>
+            <button type="button" data-area="Both / not sure"><span class="n">III.</span><span class="lbl">Both / not sure</span><span class="arr">&rarr;</span></button>
+          </div>
         </div>
 
-        <div>
-          <label for="subject">Subject</label>
-          <input 
-            id="subject" 
-            name="subject" 
-            type="text" 
-            placeholder="What is this regarding?"
-          >
-        </div>
+        <!-- STEP 3: a couple of quick questions tailored to the choice, then the usual details -->
+        <fieldset class="step" id="detailsStep" hidden disabled>
 
-        <div>
-          <label for="message">Message *</label>
-          <textarea 
-            id="message" 
-            name="message" 
-            required 
-            placeholder="Your message..."
-          ></textarea>
-        </div>
+          <fieldset class="branch" data-topic="Policy Advisory" hidden disabled>
+            <div class="row-2">
+              <div>
+                <label for="organisation">Organisation <span class="opt">(optional)</span></label>
+                <input id="organisation" name="organisation" type="text" placeholder="Where you work">
+              </div>
+              <div>
+                <label for="timeline">Timeline <span class="opt">(optional)</span></label>
+                <select id="timeline" name="timeline">
+                  <option value="" disabled selected>Select an option</option>
+                  <option value="Just exploring">Just exploring</option>
+                  <option value="In the next 1-3 months">In the next 1–3 months</option>
+                  <option value="As soon as possible">As soon as possible</option>
+                </select>
+              </div>
+            </div>
+          </fieldset>
 
-        <!-- Honeypot: hidden from people, bots fill it in and Formspree discards the message -->
-        <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" style="display:none">
+          <fieldset class="branch" data-topic="Fellowship Application" hidden disabled>
+            <div class="row-2">
+              <div>
+                <label for="program">Fellowship or program <span class="opt">(optional)</span></label>
+                <input id="program" name="program" type="text" placeholder="Name of the application">
+              </div>
+              <div>
+                <label for="deadline">Deadline <span class="opt">(optional)</span></label>
+                <input id="deadline" name="deadline" type="date">
+              </div>
+            </div>
+          </fieldset>
 
-        <button type="submit" id="submitBtn">Send Message</button>
+          <fieldset class="branch" data-topic="Essay Coaching" hidden disabled>
+            <div class="row-2">
+              <div>
+                <label for="level">Level <span class="opt">(optional)</span></label>
+                <select id="level" name="level">
+                  <option value="" disabled selected>Select an option</option>
+                  <option value="Undergraduate essay">Undergraduate essay</option>
+                  <option value="Master's essay">Master's essay</option>
+                  <option value="Thesis or dissertation chapter">Thesis or dissertation chapter</option>
+                  <option value="Not sure">Not sure</option>
+                </select>
+              </div>
+              <div>
+                <label for="format">Format <span class="opt">(optional)</span></label>
+                <select id="format" name="format">
+                  <option value="" disabled selected>Select an option</option>
+                  <option value="Live session (one-on-one)">Live session (one-on-one)</option>
+                  <option value="Group session">Group session</option>
+                  <option value="Written feedback">Written feedback</option>
+                  <option value="Not sure yet">Not sure yet</option>
+                </select>
+              </div>
+            </div>
+          </fieldset>
 
-        <div id="statusMessage" class="status-message" aria-live="polite"></div>
+          <fieldset class="branch" data-topic="Public Speaking" hidden disabled>
+            <div class="row-2">
+              <div>
+                <label for="event">Event or organisation <span class="opt">(optional)</span></label>
+                <input id="event" name="event" type="text" placeholder="Who is hosting?">
+              </div>
+              <div>
+                <label for="eventWhen">Date and location <span class="opt">(optional)</span></label>
+                <input id="eventWhen" name="eventWhen" type="text" placeholder="e.g. March 2027, online">
+              </div>
+            </div>
+          </fieldset>
+
+          <!-- Same for everyone -->
+          <div>
+            <label for="name">Name *</label>
+            <input 
+              id="name" 
+              name="name" 
+              type="text" 
+              required 
+              placeholder="Your name"
+            >
+          </div>
+
+          <div>
+            <label for="email">Email *</label>
+            <input 
+              id="email" 
+              name="email" 
+              type="email" 
+              required 
+              placeholder="your.email@example.com"
+            >
+          </div>
+
+          <div>
+            <label for="message">Message *</label>
+            <textarea 
+              id="message" 
+              name="message" 
+              required 
+              placeholder="Your message..."
+            ></textarea>
+          </div>
+
+          <!-- Honeypot: hidden from people, bots fill it in and Formspree discards the message -->
+          <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" style="display:none">
+
+          <button type="submit" id="submitBtn">Send Message</button>
+
+          <div id="statusMessage" class="status-message" aria-live="polite"></div>
+        </fieldset>
       </form>
 
       <!-- Shown instead of the form once the message has been sent -->
@@ -199,7 +360,7 @@
   <script src="/components/footer.js"></script>
 
   <script>
-    // Spam filter - add words/phrases you want to block (case-insensitive)
+    // Spam filter - add words/phrases you want to block (case-insensitive, whole words only)
     const blockedWords = [
       'viagra',
       'cialis',
@@ -233,14 +394,92 @@
       'wire transfer'
     ];
 
+    // Whole-word matching, so "ivan" blocks "Ivan" but not "Sullivan", and "udai" doesn't catch "Judaism"
+    const blockedPatterns = blockedWords.map(function(word) {
+      const escaped = word.trim().replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      return new RegExp('\\b' + escaped + '\\b', 'i');
+    });
+
     function containsBlockedWords(text) {
-      const lowerText = text.toLowerCase();
-      return blockedWords.some(word => lowerText.includes(word.toLowerCase()));
+      return blockedPatterns.some(function(pattern) { return pattern.test(text); });
     }
 
     const form = document.getElementById('contactForm');
     const submitBtn = document.getElementById('submitBtn');
     const statusMessage = document.getElementById('statusMessage');
+    const stepTopic = document.getElementById('stepTopic');
+    const stepArea = document.getElementById('stepArea');
+    const detailsStep = document.getElementById('detailsStep');
+    const crumb = document.getElementById('crumb');
+    const pathEl = document.getElementById('path');
+    const backBtn = document.getElementById('backBtn');
+    const topicInput = document.getElementById('topicInput');
+    const areaInput = document.getElementById('areaInput');
+    const emailSubject = document.getElementById('emailSubject');
+    const messageBox = document.getElementById('message');
+
+    // The hint inside the message box changes with the topic
+    const messagePrompts = {
+      'Policy Advisory': "What are you working on, and what kind of advice are you after?",
+      'Fellowship Application': "Tell me about the application and where you'd like help.",
+      'Essay Coaching': "What are you writing, and where are you stuck? Include your deadline if you have one.",
+      'Public Speaking': "Tell me about the event, the audience, and what you'd like me to speak on.",
+      'Something Else': "Tell me what's on your mind."
+    };
+
+    // Where the visitor is: 'topic' (first list), 'area' (Policy Advisory only), or 'details' (the form)
+    let topic = '';
+    let area = '';
+    let stage = 'topic';
+
+    // Shows only the current step. Hidden steps are also disabled, so they are never validated or sent.
+    function render(moved) {
+      const isPolicy = topic === 'Policy Advisory';
+
+      stepTopic.hidden = stage !== 'topic';
+      stepArea.hidden = stage !== 'area';
+      detailsStep.hidden = stage !== 'details';
+      detailsStep.disabled = stage !== 'details';
+      crumb.hidden = stage === 'topic';
+
+      detailsStep.querySelectorAll('.branch').forEach(function(branch) {
+        const active = stage === 'details' && branch.dataset.topic === topic;
+        branch.hidden = !active;
+        branch.disabled = !active;
+      });
+
+      topicInput.value = topic;
+      areaInput.value = isPolicy ? area : '';
+      pathEl.textContent = topic + (isPolicy && area && stage === 'details' ? ' \u00b7 ' + area : '');
+      emailSubject.value = 'Website contact: ' + (topic || 'General') + (isPolicy && area ? ' - ' + area : '');
+      messageBox.placeholder = messagePrompts[topic] || 'Your message...';
+
+      // After a click the button the visitor pressed is gone, so move focus to the new step
+      if (moved) {
+        const focusEl = stage === 'details' ? pathEl : (stage === 'area' ? stepArea : stepTopic).querySelector('.q');
+        focusEl.focus({ preventScroll: true });
+        (stage === 'topic' ? stepTopic : crumb).scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }
+    }
+
+    form.addEventListener('click', function(e) {
+      const btn = e.target.closest('button[data-topic], button[data-area]');
+      if (!btn) return;
+      if (btn.dataset.topic) {
+        topic = btn.dataset.topic;
+        area = '';
+        stage = topic === 'Policy Advisory' ? 'area' : 'details';
+      } else {
+        area = btn.dataset.area;
+        stage = 'details';
+      }
+      render(true);
+    });
+
+    backBtn.addEventListener('click', function() {
+      stage = (stage === 'details' && topic === 'Policy Advisory') ? 'area' : 'topic';
+      render(true);
+    });
 
     // Shows a message under the button (type is 'success' or 'error')
     function showStatus(type, text) {
@@ -249,12 +488,11 @@
       statusMessage.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
     }
 
-    // Hides the form and intro and shows the thank-you text instead
+    // Hides the form and shows the thank-you text instead
     function showThanks() {
       statusMessage.className = 'status-message';
       statusMessage.textContent = '';
       form.style.display = 'none';
-      document.getElementById('contactIntro').style.display = 'none';
       const thanks = document.getElementById('thanks');
       thanks.hidden = false;
       thanks.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -262,20 +500,23 @@
 
     form.addEventListener('submit', async function(e) {
       e.preventDefault();
-      
-      // Get form values
-      const name = document.getElementById('name').value;
-      const email = document.getElementById('email').value;
-      const inquiryType = document.getElementById('inquiryType').value;
-      const subject = document.getElementById('subject').value;
-      const message = document.getElementById('message').value;
-      
-      // Check for blocked words in all fields
-      const allText = `${name} ${email} ${inquiryType} ${subject} ${message}`;
+
+      const data = new FormData(form);
+
+      // Check everything the visitor typed or chose for blocked words
+      const allText = Array.from(data.entries())
+        .filter(function(entry) { return entry[0].charAt(0) !== '_' && typeof entry[1] === 'string'; })
+        .map(function(entry) { return entry[1]; })
+        .join(' ');
       if (containsBlockedWords(allText)) {
         showStatus('error', 'Your message contains inappropriate content and cannot be sent. Please revise your message.');
         return;
       }
+
+      // Leave out anything left blank so your email only shows what was filled in
+      Array.from(data.entries()).forEach(function(entry) {
+        if (entry[1] === '' && entry[0].charAt(0) !== '_') data.delete(entry[0]);
+      });
       
       // Disable button and show loading state
       submitBtn.disabled = true;
@@ -286,7 +527,7 @@
       try {
         const response = await fetch(form.action, {
           method: 'POST',
-          body: new FormData(form),
+          body: data,
           headers: { 'Accept': 'application/json' }
         });
 
@@ -297,8 +538,8 @@
           // Ask Formspree why it refused, so the real reason shows up
           let detail = '';
           try {
-            const data = await response.json();
-            detail = data.errors ? data.errors.map(x => x.message).join(', ') : (data.error || '');
+            const result = await response.json();
+            detail = result.errors ? result.errors.map(x => x.message).join(', ') : (result.error || '');
           } catch (_) {}
           console.error('Formspree error', response.status, detail);
           // reCAPTCHA is switched on for this form, so Formspree refuses AJAX:
@@ -320,6 +561,8 @@
       submitBtn.textContent = 'Send Message';
     });
 
+    render(false);
+
     // When the visitor returns from Formspree's check page (Back button or "return to site"),
     // the browser can restore this page exactly as it was, stuck on "Sending...". Reset it.
     // If Formspree is set to redirect back here after its check (contact.html?sent=1), show the thank-you.
@@ -338,6 +581,10 @@
       } catch (_) {}
       if (handedOff) {
         form.reset();
+        topic = '';
+        area = '';
+        stage = 'topic';
+        render(false);
         showStatus('success', 'Thank you for your message. If you completed the verification step, it\'s been received and I\'ll get back to you soon. Best, Roxana Akhmetova');
       }
     });

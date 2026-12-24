@@ -7,373 +7,258 @@
 <meta name="viewport" content="width=device-width,initial-scale=1" />
 <!-- Only keep this if navbar.js / footer.js use Tailwind classes. Test the page without it. -->
 <script src="https://cdn.tailwindcss.com"></script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Libre+Franklin:wght@400;500;600&family=Caveat:wght@500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/style.css">
 <style>
-  :root{
-    --bg:#000000;
-    --ink:#ffffff;
-    --sub:#ffffff;
-    --muted:#ffffff;
-    --oxford-accent:#d8d4cb;
-    --mark-red:#8c877e;
-    --hero-mark:#c8b27a;
-    --gold:#c8b27a;
-    --grey:#b8b8b8;
-    --hair:rgba(255,255,255,0.18);
-  }
+  :root{ --ink:#ffffff; --gold:#c8b27a; --grey:#b8b8b8; --hair:rgba(255,255,255,0.18);
+    --font-head:'Times New Roman', Times, serif; --font-body:'Times New Roman', Times, serif;
+    --page-max:1200px; --page-pad:40px; --text:1.2rem; }
   html{ scroll-behavior:smooth; }
-  /* fonts now come from style.css (--font-body / --font-head); fallbacks below only apply if style.css isn't loaded */
-  body{ background:var(--bg); color:var(--ink); margin:0; font-family:var(--font-body, 'Libre Franklin', ui-sans-serif, system-ui, sans-serif); }
-  h1,h2,h3{ font-weight:500; letter-spacing:-0.01em; font-family:var(--font-head, 'Fraunces', serif); }
-  .annot{ font-family:'Caveat', cursive; }
+  body{ background:#000; color:var(--ink); margin:0; font-family:var(--font-body); font-size:19px; line-height:1.75; }
+  h1,h2{ font-weight:500; letter-spacing:-0.01em; font-family:var(--font-head); }
+  .wrap, .hero-inner{ max-width:var(--page-max); margin:0 auto; padding-left:var(--page-pad); padding-right:var(--page-pad); }
+  .hero{ position:relative; overflow:hidden; padding:100px 0 40px; }
+  .hero h1{ font-size:clamp(1.9rem, 4vw, 2.8rem); line-height:1.15; margin:32px 0 24px; width:fit-content; max-width:100%; padding-bottom:.6rem; border-bottom:3px solid #e6eefb; }
 
-  /* ---------- Hero ---------- */
-  .hero{
-    position:relative; overflow:hidden; padding:56px 0 56px;
-    background: radial-gradient(ellipse 900px 500px at 78% -10%, rgba(245,243,239,0.06), transparent 60%);
-  }
-  .hero-inner{ max-width:1152px; margin:0 auto; padding:0 24px; position:relative; z-index:2; }
-  .hero h1{
-    font-size:clamp(1.9rem, 4vw, 2.8rem); font-weight:500; color:#fff; line-height:1.15; margin-top:100px; margin-bottom:24px; display:block; width:fit-content; max-width:100%; padding-bottom:.6rem; border-bottom:3px solid #e6eefb;
-  }
-  .struck-anchor{ position:relative; display:inline-block; }
-  .hero h1 .struck{ position:relative; display:inline-block; color:#8a8a8a; }
-  .hero h1 .struck::after{
-    content:""; position:absolute; left:-4%; right:-4%; top:50%; height:2px; background:var(--hero-mark); transform:rotate(-1.5deg);
-  }
-  .hero p.lede{ color:var(--sub); font-size:1.05rem; line-height:1.45; max-width:none; }
-  .credentials-line{ color:var(--muted); font-size:0.9rem; line-height:1.45; margin-top:16px; }
-  .credentials-line .sep{ color:#666; margin:0 10px; }
+  /* one text size for the whole page */
+  main p, .lede, .info-row summary, .info-label, #res li, .testimonial summary, .who{ font-size:var(--text); line-height:1.7; }
+  main p{ color:#fff; margin:0 0 1.25rem; }
+  .lede{ margin:0; }
 
-  .arrow-mark{ position:relative; display:inline-block; width:0; height:0; }
-  .arrow-mark svg{ position:absolute; left:-6px; bottom:0.85em; overflow:visible; }
-  .margin-note{
-    position:absolute; left:95px; bottom:calc(0.85em + 55px);
-    color:var(--hero-mark); opacity:0.9;
-    font-size:1.2rem; transform:rotate(-2deg); width:max-content; text-align:left; line-height:1.15;
-    pointer-events:none; z-index:1; white-space:nowrap;
-  }
-  .ms-texture{
-    position:absolute; top:0; right:0; bottom:0; width:46%; opacity:0.5; z-index:0;
-    -webkit-mask-image: linear-gradient(to left, black, transparent 85%);
-    mask-image: linear-gradient(to left, black, transparent 85%);
-  }
+  .section{ padding:40px 0; border-top:1px solid rgba(255,255,255,0.25); scroll-margin-top:90px; }
+  .section h2{ font-size:1.75rem; line-height:1.3; color:var(--gold); margin:0 0 12px; }
 
-  /* ---------- Side nav layout ---------- */
-  .page-layout{ max-width:1152px; margin:0 auto; padding:40px 24px 0; display:flex; gap:3rem; align-items:flex-start; line-height:1.45; }
-  .page-main{ flex:1; min-width:0; }
-  .page-main .section{ max-width:none; padding-left:0; padding-right:0; scroll-margin-top:90px; }
-  .page-main .section:first-child{ padding-top:0; }
+  /* quiz */
+  #sent .line{ display:inline-block; max-width:100%; margin-right:0.5em; }
+  #sent .line[hidden]{ display:none; }
+  #sent{ font-size:var(--text); line-height:2.4; }
+  #sent select, #sent input{ field-sizing:content; min-width:6em; max-width:100%; font:inherit; line-height:1.4; vertical-align:baseline; background:#000; color:var(--gold); border:0; border-bottom:1px solid var(--gold); border-radius:0; padding:0 4px; }
+  #sent select{ cursor:pointer; }
+  #sent input::placeholder{ color:var(--grey); opacity:1; font-style:italic; }
+  #nameHelp{ display:block; font-size:var(--text); line-height:1.5; color:var(--grey); }
+  #res h2{ font-size:1.5rem; margin:28px 0 12px; }
+  #res .book{ color:var(--gold); font-size:var(--text); text-decoration:underline; text-underline-offset:5px; }
+  #res button{ font:inherit; background:none; border:0; padding:0; color:#fff; text-decoration:underline; text-underline-offset:4px; cursor:pointer; }
 
-  /* numbered contents list, no highlight (same look as "Work with me" on the home page) */
-  .side-nav{ width:230px; flex:none; position:sticky; top:100px; }
-  .side-nav-label{ color:#8f8f8f; font-size:0.8rem; text-transform:uppercase; letter-spacing:0.14em; font-weight:600; margin:0 0 12px; }
-  .side-nav a{ display:flex; align-items:baseline; gap:8px; color:#fff; text-decoration:none; padding:11px 0; font-size:0.95rem; line-height:1.3; border-bottom:1px solid rgba(255,255,255,0.25); }
-  .side-nav a:hover{ color:#fff; }
-  .side-nav-label + a{ border-top:1px solid rgba(255,255,255,0.25); }
-  .side-nav .n{ color:var(--gold); font-size:0.85rem; width:2rem; flex:none; }
-  @media (max-width:1024px){
-    .side-nav{ display:none; }
-    .page-layout{ display:block; }
-  }
-
-  /* ---------- Contact bar + button ---------- */
-  .contact-bar{
-    max-width:1152px; margin:0 auto; padding:26px 24px;
-    display:flex; align-items:center; justify-content:flex-start; flex-wrap:wrap; gap:48px;
-  }
-  .contact-bar p{ color:var(--sub); margin:0; font-size:0.98rem; }
-  .btn-square{
-    display:inline-flex; align-items:center; justify-content:center; box-sizing:border-box; width:150px; height:42px; background:#000000; color:#ffffff; padding:0; text-decoration:none;
-    font-weight:500; font-size:0.92rem; transition:background 0.15s ease; flex-shrink:0;
-    border:1px solid rgba(245,243,239,0.25);
-  }
-  .btn-square:hover{ background:#1a1a1a; color:#ffffff; }
-
-  /* ---------- Sections ---------- */
-  .section{ max-width:1152px; margin:0 auto; padding:36px 24px; scroll-margin-top:24px; }
-  .section + .section, .contact-bar + .section{ border-top:1px solid rgba(255,255,255,0.25); }
-  .section h2{ font-size:1.75rem; color:var(--gold); font-weight:500; margin-bottom:8px; }
-  #how h2{ color:#fff; }
-  .section .intro{ color:var(--sub); font-size:1rem; line-height:1.45; max-width:none; margin:0 0 20px; }
-
-  /* Option cards */
-  .track-grid{ display:grid; grid-template-columns:1fr 1fr; gap:48px; background:none; border:none; margin-bottom:24px; }
-  @media (max-width:800px){ .track-grid{ grid-template-columns:1fr; } }
-  .track-card{ background:none; padding:16px 0 0; border-top:1px solid rgba(255,255,255,0.25); text-align:left; }
-  .track-card h3{ font-size:1.2rem; color:#fff; font-weight:500; margin:0 0 4px; }
-  .track-card .tag{ color:var(--grey); font-size:0.78rem; text-transform:uppercase; letter-spacing:0.12em; font-weight:600; margin-bottom:8px; display:block; }
-  .track-card p{ color:var(--sub); font-size:0.95rem; line-height:1.45; margin:0 0 8px; }
-  .track-card p:last-child{ margin-bottom:0; }
-  .track-card ul{ margin:0 0 12px; padding-left:1.1rem; color:var(--sub); font-size:0.95rem; line-height:1.45; }
-  .track-card li{ margin-bottom:8px; }
-  .track-card strong{ color:#fff; font-weight:500; }
-  .track-card{ display:flex; flex-direction:column; }
-  .track-card .price-block{ margin:6px 0 16px; }
-  .track-card .price-line{ color:#fff; font-size:1.15rem; font-weight:500; }
-  .track-card .price-sub{ color:#fff; font-size:0.9rem; margin-top:4px; }
-  .track-card .tiers{ list-style:none; padding:0; margin:0; }
-  .track-card .tiers li{ display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px 16px; padding:7px 0; margin:0; border-bottom:1px solid var(--hair); color:#fff; font-size:0.95rem; }
-  .track-card .tiers li:last-child{ border-bottom:none; }
-  .track-card .tiers .t-label{ flex:1 1 100px; }
-  .track-card .tiers .btn-square{ margin:0; }
-  .track-card .btn-square{ margin-top:auto; align-self:flex-start; border-color:rgba(255,255,255,0.45); }
-
-  /* ---------- Testimonial ---------- */
-  .testimonial{ border:none; padding:0; }
+  /* testimonial */
   .testimonial blockquote{ margin:0; }
-  .testimonial blockquote p{ color:#fff; font-size:1rem; line-height:1.5; margin:0 0 10px; max-width:90ch; }
-  .testimonial details summary{
-    list-style:none; cursor:pointer; display:inline-block; margin:0 0 16px;
-    color:#fff; font-size:0.92rem; font-weight:500; text-decoration:underline; text-underline-offset:3px;
-  }
-  .testimonial details summary::-webkit-details-marker{ display:none; }
-  .testimonial details summary:focus-visible{ outline:2px solid var(--hero-mark); outline-offset:3px; }
-  .testimonial .less{ display:none; }
-  .testimonial details[open] .more-t{ display:none; }
+  .testimonial blockquote p{ margin:0 0 10px; }
+  .testimonial:has(details[open]) .excerpt{ display:none; }
+  .testimonial summary{ list-style:none; cursor:pointer; display:inline-block; margin:6px 0 12px; text-decoration:underline; text-underline-offset:4px; }
+  .testimonial summary::-webkit-details-marker{ display:none; }
+  .testimonial .less, .testimonial details[open] .more-t{ display:none; }
   .testimonial details[open] .less{ display:inline; }
-  .testimonial .who{ color:#fff; font-size:0.95rem; font-weight:600; margin-top:4px; }
-  .testimonial .who-date{ color:var(--grey); font-weight:400; }
+  .who{ font-weight:600; }
+  .who span{ color:var(--grey); font-weight:400; }
 
-  /* Pricing tables */
-  .table-wrap{ overflow-x:auto; border:2px solid var(--hair); }
-  table.price{ width:100%; border-collapse:collapse; min-width:560px; }
-  table.price th, table.price td{ text-align:left; padding:14px 18px; border-bottom:1px solid var(--hair); font-size:0.95rem; vertical-align:top; }
-  table.price th{ color:var(--muted); font-size:0.75rem; text-transform:uppercase; letter-spacing:0.12em; font-weight:600; }
-  table.price td{ color:var(--sub); line-height:1.5; }
-  table.price td:first-child{ color:#fff; font-weight:500; }
-  table.price tr:last-child td{ border-bottom:none; }
-  table.price .amt{ color:#fff; white-space:nowrap; }
-
-  /* Info rows */
+  /* info rows */
   .info-row{ border-bottom:1px solid var(--hair); }
   .intro + .info-row{ border-top:1px solid var(--hair); }
-  .info-row summary{ list-style:none; cursor:pointer; display:flex; justify-content:space-between; align-items:baseline; gap:16px; padding:14px 0; color:#fff; font-size:1.05rem; font-weight:500; line-height:1.3; }
+  .info-row summary{ list-style:none; cursor:pointer; display:flex; justify-content:space-between; align-items:baseline; gap:16px; padding:12px 0; }
   .info-row summary::-webkit-details-marker{ display:none; }
-  .info-row summary::after{ content:"+"; color:var(--grey); font-size:1.3rem; line-height:1; flex:none; }
+  .info-row summary::after{ content:"+"; color:var(--grey); }
   .info-row[open] summary::after{ content:"\2212"; }
-  .info-row summary:focus-visible{ outline:2px solid var(--gold); outline-offset:3px; }
-  .info-row[open] summary{ padding-bottom:8px; }
-  .info-label{ color:#fff; font-size:0.95rem; line-height:1.45; font-weight:400; margin-bottom:8px; max-width:90ch; }
-  .info-row .info-label:last-child{ margin-bottom:14px; }
-  .info-text{ color:var(--sub); font-size:0.95rem; line-height:1.6; max-width:90ch; }
+  .info-label{ margin-bottom:12px; }
+  summary:focus-visible{ outline:2px solid var(--gold); outline-offset:3px; }
 
-  .process-step{ display:grid; grid-template-columns:60px 1fr; gap:20px; position:relative; }
-  .step-number{
-    width:40px; height:40px; border-radius:50%; background:rgba(245,243,239,0.08); border:1px solid rgba(245,243,239,0.35);
-    color:var(--oxford-accent); display:flex; align-items:center; justify-content:center; font-weight:600; font-size:1rem; z-index:1;
-    font-family:var(--font-head, 'Fraunces', serif);
-  }
-  .step-line{ position:absolute; left:19px; top:40px; bottom:-8px; width:1px; background:var(--hair); }
-  .process-step:last-child .step-line{ display:none; }
-  .step-content{ padding-bottom:28px; }
-  .step-content h3{ color:#fff; font-size:1.15rem; font-weight:600; margin-bottom:6px; }
-  .step-content p{ color:var(--sub); line-height:1.65; font-size:0.95rem; margin:0; max-width:80ch; }
-
-  .closing{ display:flex; align-items:center; flex-wrap:wrap; gap:32px; }
-  .closing p{ color:var(--sub); margin:0; font-size:1.05rem; }
+  @media (max-width:768px){ .wrap, .hero-inner{ padding-left:20px; padding-right:20px; } }
+  /* result: bullets, button, bio spacing */
+  #res ul{ list-style:disc; padding-left:1.3em; margin:0 0 1.5rem; }
+  #res .book{ display:inline-block; border:1px solid var(--gold); padding:8px 22px; margin:0 12px 12px 0; text-decoration:none; }
+  #res .book:hover, #res .book:focus-visible{ background:var(--gold); color:#000; }
+  #res .book + br{ display:none; }
+  #res .book ~ p{ margin-top:16px; }
+  main p.lede, .lede{ margin:0 0 .8rem; }
 </style>
 </head>
 <body>
   <custom-navbar></custom-navbar>
 
   <section class="hero">
-    <div class="ms-texture">
-      <svg width="100%" height="100%" viewBox="0 0 500 600" preserveAspectRatio="none" aria-hidden="true">
-        <g stroke="#d8d4cb" stroke-opacity="0.16" stroke-width="1">
-          <line x1="40" y1="60" x2="460" y2="60"/>
-          <line x1="40" y1="90" x2="420" y2="90"/>
-          <line x1="40" y1="120" x2="440" y2="120"/>
-          <line x1="40" y1="150" x2="400" y2="150"/>
-          <line x1="40" y1="180" x2="450" y2="180"/>
-          <line x1="40" y1="210" x2="410" y2="210"/>
-          <line x1="40" y1="240" x2="430" y2="240"/>
-          <line x1="40" y1="270" x2="390" y2="270"/>
-          <line x1="40" y1="300" x2="445" y2="300"/>
-          <line x1="40" y1="330" x2="415" y2="330"/>
-          <line x1="40" y1="360" x2="435" y2="360"/>
-          <line x1="40" y1="390" x2="400" y2="390"/>
-          <line x1="40" y1="420" x2="455" y2="420"/>
-          <line x1="40" y1="450" x2="405" y2="450"/>
-        </g>
-        <path d="M 90 118 Q 250 108 400 118" stroke="#8c877e" stroke-opacity="0.55" stroke-width="1.4" fill="none"/>
-        <circle cx="120" cy="271" r="34" stroke="#8c877e" stroke-opacity="0.5" stroke-width="1.4" fill="none"/>
-        <path d="M 250 328 L 420 328" stroke="#8c877e" stroke-opacity="0.55" stroke-width="1.4" fill="none"/>
-      </svg>
-    </div>
-
     <div class="hero-inner">
-      <h1>Turn a <span class="struck-anchor"><span class="struck">rough<span class="arrow-mark" aria-hidden="true">
-            <svg width="90" height="40" viewBox="0 0 90 40" style="overflow:visible;">
-              <path d="M 6 36 C 14 14, 40 4, 86 4" stroke="#c8b27a" stroke-width="1.5" fill="none" opacity="0.85" marker-end="url(#ah)"/>
-              <defs><marker id="ah" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#c8b27a" opacity="0.85"/></marker></defs>
-            </svg>
-            <span class="margin-note annot">clear thesis!</span>
-          </span> idea</span></span> into an unshakeable argument.</h1>
-      <p class="lede">
-        I have a DPhil and a master's degree from the University of Oxford, and a master's degree from the University of Manitoba. I am a former University of Manitoba Writing Tutor and University of Winnipeg teaching assistant, where I helped students develop the arguments in their essays. I now coach students and applicants, helping you build the argument yourself.
-      </p>
-      <p class="credentials-line">
-        MSc and DPhil from University of Oxford<span class="sep">·</span>Trudeau Scholar<span class="sep">·</span>PhD and MA SSHRC Funding Recipient<span class="sep">·</span>Cited in UK Government's 2024 Ethics Framework<span class="sep">·</span>Advised Canadian Government officials
-      </p>
+      <img src="/roxana-banner.png" alt="Illustration of Roxana at her desk with a laptop and books, the Radcliffe Camera in Oxford outside the window" width="1888" height="542" style="display:block;width:100%;height:auto">
+      <h1>Turn a rough idea into an unshakeable argument.</h1>
+      <p class="lede">I have a DPhil and a master's degree from the University of Oxford, a master's degree from the University of Manitoba, and a Bachelor's degree from the University of Winnipeg.</p>
+      <p class="lede">I am a Pierre Elliott Trudeau Foundation Scholar and my Master's and DPhil were funded by SSHRC.</p>
+      <p class="lede">I am a former University of Manitoba Writing Tutor and University of Winnipeg teaching assistant, where I helped students develop the arguments in their essays.</p>
     </div>
   </section>
 
-  <div class="page-layout">
+  <main class="wrap">
 
-    <!-- Side navigation -->
-    <nav class="side-nav" aria-label="Page sections">
-      <div class="side-nav-label">Sections</div>
-      <a href="#fellowships"><span class="n">I.</span><span>Fellowships &amp; Admissions</span></a>
-      <a href="#essays"><span class="n">II.</span><span>Academic Writing &amp; Essays</span></a>
-      <a href="#taster"><span class="n">III.</span><span>Free 15-minute taster</span></a>
-      <a href="#testimonials"><span class="n">IV.</span><span>Testimonials</span></a>
-      <a href="#important"><span class="n">V.</span><span>Important information</span></a>
-    </nav>
+    <section class="section" id="quiz">
+      <h2>Not sure where to start? Try this.</h2>
+      <p>Finish the sentences below, and I’ll suggest the session that fits.</p>
+      <p id="sent"></p>
+      <div id="res" aria-live="polite"></div>
+    </section>
+    <script>
+    (function(){
+      const RUSH="less than 4 days away", LONG="over 7,000";
+      const FIT="knowing if I'm eligible or a good fit", ASK="working out what the question is asking";
+      const PROJECTS=["a fellowship application","an admissions application","a course essay"];
+      const STAGES=["just an idea","an outline","a rough draft","a complete draft"];
+      const DEADLINES=[RUSH,"4 days to 2 weeks away","2 to 6 weeks away","more than 6 weeks away"];
+      const LENGTHS=["up to 2,000","2,001 to 4,000","4,001 to 7,000",LONG];
+      const appPains=["knowing what to say",FIT,"getting my story to flow","making it stand out"];
+      const essayPains=["knowing what to say",ASK,"argument and structure","making it stand out"];
+      const focus={
+        "knowing what to say":["the one story and research point your application has to get across","settling your thesis"],
+        [FIT]:["the eligibility rules and how your experience fits them"],
+        [ASK]:["","pinning down what the question is asking"],
+        "getting my story to flow":["the narrative arc, so each part leads to the next"],
+        "argument and structure":["","your main argument and the order of your points"],
+        "making it stand out":["the parts only you could have written, and getting them up front","making your thesis sharper"]};
+      const base="https://cal.com/roxana-akhmetova/";
+      const R={
+        fs:{t:"I'd start with a Brainstorm & Strategy session.",p:"You have ideas and experience to draw on, but need help turning them into a compelling application. I'd recommend starting with a conversation about your narrative, eligibility, fit, and what makes your candidacy distinctive.",h:"We'll work on:",l:["Identifying your strongest personal and research narrative.","Clarifying how your experience fits the opportunity.","Finding the central argument your application should make."],price:"45-minute call · $125 USD",links:[["Book your strategy session","fellowship-call"]],q:"Prefer feedback on an existing draft?",go:"fd",g:"Explore the Proposal Deep-Dive"},
+        fd:{t:"I'd recommend a Deep-Dive Proposal Review.",p:"You already have a draft, so the next step is to examine how effectively it communicates your research, intellectual contribution, and suitability for the opportunity.",h:"What's included:",l:["An annotated review of your draft (up to 2,000 words).","Feedback on your argument, structure, and research contribution.","A 45-minute call to discuss the feedback and next steps."],price:"$375 USD · Optional follow-up review: +$100 USD",links:[["Book your proposal review","fellowship-async-review-and-call"]],q:"Need help with an earlier-stage idea instead?",go:"fs",g:"Explore Brainstorm & Strategy"},
+        es:{t:"I'd start with a Strategy & Outline session.",p:"It sounds like you need to strengthen your thinking before moving further into the writing. We'll work on developing a clear thesis and a structure that gives your essay direction.",h:"We'll work on:",l:["Interpreting the essay question.","Developing and refining your central argument.","Building an outline and identifying the evidence you need."],price:"45-minute call · $95 USD",links:[["Book your strategy session","academic-writing-45-minute-call"]],q:"Already have a complete draft? An Essay Deep-Dive may be more useful.",go:"ed",g:"See the Essay Deep-Dive"},
+        ed:{t:"I'd recommend an Essay Deep-Dive.",p:"You have a complete draft and would benefit from detailed feedback on how well your argument comes together.",h:"What's included:",l:["An annotated review of your essay.","Feedback on thesis strength, structure, evidence, and scholarly tone.","A 45-minute call to discuss revisions and priorities."],price:"Pricing by length",links:[["Book your essay review: up to 2,000 words, $165 USD","short-review-and-call"],["2,001–4,000 words, $260 USD","medium-review-and-call"],["4,001–7,000 words, $380 USD","long-review-and-call"]],q:"Still developing your argument?",go:"es",g:"Start with a Strategy & Outline session instead"}
+      };
+      const sent=document.getElementById("sent"), res=document.getElementById("res");
+      const opts=list=>'<option value="">choose</option>'+list.map(o=>`<option>${o}</option>`).join("");
+      const line=(key,label,lead,list)=>`<span class="line">${lead} <select data-k="${key}" aria-label="${label}">${opts(list)}</select>.</span>`;
+      sent.innerHTML=
+        line("project","Project","I'm working on",PROJECTS)+
+        `<span class="line" id="nameLine" hidden><span id="nameLead"></span> <input id="name" type="text" required placeholder="required" aria-describedby="nameHelp">.</span>`+
+        line("stage","Stage","I have",STAGES)+
+        `<span class="line" id="lenLine" hidden>It's <select id="len" aria-label="Essay length"><option value="">choose</option>${LENGTHS.map(o=>`<option>${o}</option>`).join("")}</select> words.</span>`+
+        line("pain","Biggest challenge","My biggest challenge is",appPains)+
+        line("time","Deadline","My deadline is",DEADLINES)+
+        `<span id="nameHelp" aria-live="polite"></span>`;
+      const $=q=>sent.querySelector(q);
+      const sel=k=>$(`[data-k="${k}"]`);
+      const val=k=>sel(k).value;
+      let notes="", st={};
 
-    <div class="page-main">
+      function show(k){
+        const r=R[k], deep=k==="fd"||k==="ed";
+        const f=focus[st.pain];
+        const text=st.rush ? `Seeing that the deadline is soon, let's focus on ${(f&&f[st.essay?1:0])||"what matters most before you submit"}.` : r.p;
+        let links=r.links, price=r.price;
+        const tier=LENGTHS.indexOf($("#len").value);
+        if(k==="ed" && tier>-1 && tier<3){
+          price="45-minute call and annotated review · "+["$165","$260","$380"][tier]+" USD ("+LENGTHS[tier]+" words)";
+          links=[["Book your essay review",r.links[tier][1]]];
+        }
+        const crossOk=deep || !(st.rush||st.long);
+        res.innerHTML=`<h2>${r.t}</h2>`+
+          `<p>${text}</p>`+
+          (st.rush?"":`<p>${r.h}</p><ul>${r.l.map(x=>`<li>${x}</li>`).join("")}</ul>`)+
+          `<p>${price}</p>`+
+          links.map(x=>`<a class="book" href="${base+x[1]}?notes=${notes}">${x[0]}</a><br>`).join("")+
+          (r.go&&crossOk?`<p>${r.q} <button type="button" data-go="${r.go}">${r.g}</button>.</p>`:"");
+      }
 
-      <!-- ===== 1. Fellowships ===== -->
-      <section class="section" id="fellowships">
-        <h2>Fellowships &amp; Admissions</h2>
-        <p class="intro">Fellowship applications are about selling your personal and research potential. I have won major fellowships myself: the Pierre Elliott Trudeau Foundation Scholarship ($180,000 CAD), a SSHRC Doctoral Fellowship ($93,000 CAD), and a SSHRC Master's Fellowship ($17,500 CAD).</p>
+      // rough gibberish filter: vowels, no long consonant runs or repeated letters; short capital acronyms pass
+      const realWord=w=>/^[A-Z]{2,6}$/.test(w) || (/[aeiouyà-ÿ]/i.test(w) && !/(.)\1\1/.test(w) && !/[b-df-hj-np-tv-xz]{6}/i.test(w) && !/asdf|qwer|zxcv|hjkl/i.test(w));
+      const validName=(t,min)=>{const w=t.match(/[A-Za-zÀ-ÿ]+/g)||[]; return w.length>=min && w.join("").length>1 && w.every(x=>x.length===1||realWord(x));};
 
-        <div class="track-grid">
-          <div class="track-card">
-            <h3>Option A: Brainstorm &amp; Strategy</h3>
-            <span class="tag">45-minute call</span>
-            <p>Find your core narrative hook and test your eligibility and fit. Bring ideas, bullet points, or a rough draft. Best for early-stage applicants.</p>
-            <div class="price-block">
-              <div class="price-line">$125 USD</div>
-            </div>
-            <a href="https://cal.com/roxana-akhmetova/fellowship-call" class="btn-square">Book this option</a>
-          </div>
-          <div class="track-card">
-            <h3>Option B: Deep-Dive Proposal Review</h3>
-            <span class="tag">Async review + 45-minute call</span>
-            <p>You send a draft (up to 2,000 words) for annotation; we then go through the feedback on a live 45-minute call.</p>
-            <div class="price-block">
-              <div class="price-line">$375 USD</div>
-              <div class="price-sub">Optional follow-up review: +$100 USD</div>
-            </div>
-            <a href="https://cal.com/roxana-akhmetova/fellowship-async-review-and-call" class="btn-square">Book this option</a>
-          </div>
-        </div>
+      function update(){
+        const project=val("project"), stage=val("stage"), pain=val("pain"), time=val("time"), name=$("#name").value.trim();
+        const essay=project==="a course essay", known=PROJECTS.includes(project);
+        const needLen=essay && stage==="a complete draft";
+        $("#lenLine").hidden=!needLen;
+        if(!needLen) $("#len").value="";
+        const ok=validName(name, essay?2:1);
+        const done=project&&stage&&pain&&time&&(!needLen||$("#len").value);
+        $("#nameHelp").textContent=ok?"":name?(essay?"Please write your topic in at least two real words.":"Please write the name in real words."):done?(essay?"Add your topic to see your result.":"Add the name to see your result."):"";
+        if(!done||!ok){res.innerHTML="";return;}
+        const rush=time===RUSH, long=$("#len").value===LONG;
+        const ready=stage==="a complete draft" || (!essay && stage==="a rough draft");
+        const deep=ready && !rush && !long && pain!==FIT && pain!==ASK;
+        st={essay,rush,long,pain};
+        const rows=[["Project",project],[essay?"Topic":"Fellowship or program",known?name:""],["Stage",stage],["Length",$("#len").value],["Challenge",pain],["Deadline",time]];
+        notes=encodeURIComponent(rows.filter(x=>x[1]).map(x=>x.join(": ")).join("\n"));
+        show((essay?"e":"f")+(deep?"d":"s"));
+      }
 
-      </section>
+      sent.onchange=e=>{
+        const k=e.target.dataset.k;
+        if(k==="project"){
+          const v=e.target.value;
+          $("#nameLine").hidden=!PROJECTS.includes(v);
+          $("#name").value="";
+          const lead=v==="a course essay"?"The topic is":v==="an admissions application"?"The program is":"The fellowship is";
+          $("#nameLead").textContent=lead;
+          $("#name").setAttribute("aria-label",lead);
+          const list=v==="a course essay"?essayPains:appPains, old=sel("pain").value;
+          sel("pain").innerHTML=opts(list);
+          if(list.includes(old)) sel("pain").value=old;
+        }
+        update();
+      };
+      sent.oninput=e=>{ if(e.target.tagName==="INPUT") update(); };
+      res.onclick=e=>{const b=e.target.closest("[data-go]"); if(b) show(b.dataset.go);};
+    })();
+    </script>
 
-      <!-- ===== 2. Essays ===== -->
-      <section class="section" id="essays">
-        <h2>Academic Writing &amp; Course Essays</h2>
-        <p class="intro">Academic course essays are about thesis strength, evidence integration, structural flow, and scholarly tone. This service is best suited to social science and humanities subjects.</p>
-
-        <div class="track-grid">
-          <div class="track-card">
-            <h3>Option A: Strategy &amp; Outline Session</h3>
-            <span class="tag">45-minute call</span>
-            <p>Brainstorm, refine your thesis, build an outline, or get unblocked. Bring your essay prompt and rough notes. Best for early-stage essays.</p>
-            <div class="price-block">
-              <div class="price-line">$95 USD</div>
-            </div>
-            <a href="https://cal.com/roxana-akhmetova/academic-writing-45-minute-call" class="btn-square">Book this option</a>
-          </div>
-          <div class="track-card">
-            <h3>Option B: Essay Deep-Dive</h3>
-            <span class="tag">Async review + 45-minute call</span>
-            <p>For complete drafts: annotated feedback on structure and argument, then a live call. Priced by length:</p>
-            <div class="price-block">
-              <ul class="tiers">
-                <li><span class="t-label">Up to 2,000 words</span><span>$165 USD</span><a href="https://cal.com/roxana-akhmetova/short-review-and-call" class="btn-square">Book</a></li>
-                <li><span class="t-label">2,001&ndash;4,000 words</span><span>$260 USD</span><a href="https://cal.com/roxana-akhmetova/medium-review-and-call" class="btn-square">Book</a></li>
-                <li><span class="t-label">4,001&ndash;7,000 words</span><span>$380 USD</span><a href="https://cal.com/roxana-akhmetova/long-review-and-call" class="btn-square">Book</a></li>
-              </ul>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- ===== Free taster (delete this whole section to remove it later) ===== -->
-      <section class="section" id="taster">
-        <h2>Free 15-minute taster</h2>
-        <p class="intro">I offer a free 15-minute call for students and early-career applicants. It's a chance to ask basic questions, get a feel for how I work, and see whether coaching would help.</p>
-        <a href="https://cal.com/roxana-akhmetova/15-mins" class="btn-square">Book free call</a>
-      </section>
-
-      <!-- ===== Testimonials ===== -->
-      <section class="section" id="testimonials">
-        <h2>Testimonials</h2>
-
-        <!-- Testimonial -->
-        <div class="testimonial">
-          <blockquote>
+    <section class="section" id="testimonials">
+      <h2>Testimonials</h2>
+      <div class="testimonial">
+        <blockquote>
+          <p class="excerpt">“She helped strengthen my application in ways I hadn't even imagined, and I came away from our conversations feeling much more confident in what I had to offer.”</p>
+          <details>
+            <summary><span class="more-t">Read the full testimonial &darr;</span><span class="less">Show less &uarr;</span></summary>
             <p>“I reached out to Roxana hoping to learn more about her experience as a Pierre Trudeau Foundation scholar. From our very first conversation, she was incredibly generous with her knowledge, tips, and insights.</p>
-            <details>
-              <summary><span class="more-t">Read more &darr;</span><span class="less">Show less &uarr;</span></summary>
-              <p>I really appreciate how intentional she was about getting to know me, understanding my experiences, and helping me reflect my story, strengths, and aspirations in my application. She didn't just help me edit my writing; she helped me see how to communicate my experiences more meaningfully and compellingly. She shared practical yet powerful writing strategies, offered direct and thoughtful feedback, and even provided concrete examples to help me understand how to put her suggestions into practice.</p>
-              <p>I reached out just a few days before the application deadline, fully aware of how busy she must have been, and honestly didn't expect she would be able to accommodate my request. Yet, she graciously made time for me and delivered incredibly helpful feedback within such a short turnaround. Her responsiveness, encouragement, and genuine willingness to go the extra mile meant so much to me.</p>
-              <p>Roxana's mentorship went far beyond polishing my application, she challenged me to think more deeply about my experiences, helped me recognize the value of my own story, and showed me how to communicate it with greater clarity, confidence, and purpose. She helped strengthen my application in ways I hadn't even imagined, and I came away from our conversations feeling much more confident in what I had to offer.</p>
-              <p>I am incredibly grateful to have experienced her mentorship, even within such a short time. She is knowledgeable, thoughtful, approachable, and genuinely invested in helping other scholars succeed. Anyone would be so lucky to cross paths with her and learn from her.”</p>
-              <div class="who">Deanna, PhD Student <span class="who-date">&middot; Nov 2026</span></div>
-            </details>
-          </blockquote>
-        </div>
+            <p>I really appreciate how intentional she was about getting to know me, understanding my experiences, and helping me reflect my story, strengths, and aspirations in my application. She didn't just help me edit my writing; she helped me see how to communicate my experiences more meaningfully and compellingly. She shared practical yet powerful writing strategies, offered direct and thoughtful feedback, and even provided concrete examples to help me understand how to put her suggestions into practice.</p>
+            <p>I reached out just a few days before the application deadline, fully aware of how busy she must have been, and honestly didn't expect she would be able to accommodate my request. Yet, she graciously made time for me and delivered incredibly helpful feedback within such a short turnaround. Her responsiveness, encouragement, and genuine willingness to go the extra mile meant so much to me.</p>
+            <p>Roxana's mentorship went far beyond polishing my application, she challenged me to think more deeply about my experiences, helped me recognize the value of my own story, and showed me how to communicate it with greater clarity, confidence, and purpose. She helped strengthen my application in ways I hadn't even imagined, and I came away from our conversations feeling much more confident in what I had to offer.</p>
+            <p>I am incredibly grateful to have experienced her mentorship, even within such a short time. She is knowledgeable, thoughtful, approachable, and genuinely invested in helping other scholars succeed. Anyone would be so lucky to cross paths with her and learn from her.”</p>
+          </details>
+          <div class="who">Deanna, PhD Student <span>&middot; Nov 2026</span></div>
+        </blockquote>
+      </div>
+    </section>
 
-      </section>
+    <section class="section" id="important">
+      <h2>Important information</h2>
+      <p class="intro">This applies to both fellowship and essay services.</p>
 
-      <!-- ===== Important information (shared) ===== -->
-      <section class="section" id="important">
-        <h2>Important information</h2>
-        <p class="intro">This applies to both fellowship and essay services.</p>
+      <details class="info-row">
+        <summary>Free 15-minute taster</summary>
+        <div class="info-label">The taster is a short conversation for people who can't currently afford coaching. I don't review drafts or give feedback on ideas or applications during it. One call per person. If you can't make it, please cancel or reschedule so someone else can take the slot.</div>
+      </details>
 
-        <details class="info-row">
-          <summary>Free 15-minute taster</summary>
-          <div class="info-label">The taster is a short conversation for people who can't currently afford coaching. I don't review drafts or give feedback on ideas or applications during it. One call per person. If you can't make it, please cancel or reschedule so someone else can take the slot.</div>
-        </details>
+      <details class="info-row">
+        <summary>What I do and don’t do</summary>
+        <div class="info-label">I do not write, rewrite, or ghostwrite. My role is to help you develop your ideas, structure, and argument. I will not write sentences, edit grammar or spelling, or format bibliographies and citations.</div>
+      </details>
 
-        <details class="info-row">
-          <summary>What I do and don’t do</summary>
-          <div class="info-label">I do not write, rewrite, or ghostwrite. My role is to help you develop your ideas, structure, and argument. I will not write sentences, edit grammar or spelling, or format bibliographies and citations.</div>
-        </details>
+      <details class="info-row">
+        <summary>No guaranteed outcomes</summary>
+        <div class="info-label">Application outcomes, admissions, and grading decisions cannot be guaranteed. My coaching helps you present your strongest work, but all writing, original ideas, and final submissions remain your sole responsibility.</div>
+      </details>
 
-        <details class="info-row">
-          <summary>No guaranteed outcomes</summary>
-          <div class="info-label">Application outcomes, admissions, and grading decisions cannot be guaranteed. My coaching helps you present your strongest work, but all writing, original ideas, and final submissions remain your sole responsibility.</div>
-        </details>
+      <details class="info-row">
+        <summary>Check your institution’s rules</summary>
+        <div class="info-label">Rules on outside help differ by course, instructor, and program. It's your responsibility to confirm that coaching is allowed for your assignment, or to check with your supervisor, before booking.</div>
+      </details>
 
-        <details class="info-row">
-          <summary>Check your institution’s rules</summary>
-          <div class="info-label">Rules on outside help differ by course, instructor, and program. It's your responsibility to confirm that coaching is allowed for your assignment, or to check with your supervisor, before booking.</div>
-        </details>
+      <details class="info-row">
+        <summary>Drafts and word limits</summary>
+        <div class="info-label">Drafts must be submitted at least 72 hours before the scheduled call. If it isn't sent in time, the call is rescheduled or converted to a strategy session without an async review. Word limits apply to body text only. For fellowship reviews, the limit is 2,000 words and I stop reading at the limit. For essays, pricing follows the word-count tiers above.</div>
+      </details>
 
-        <details class="info-row">
-          <summary>Drafts and word limits</summary>
-          <div class="info-label">Drafts must be submitted at least 72 hours before the scheduled call. If it isn't sent in time, the call is rescheduled or converted to an Option A strategy session without an async review. Word limits apply to body text only. For fellowship reviews, the limit is 2,000 words and I stop reading at the limit. For essays, pricing follows the word-count tiers above.</div>
-        </details>
+      <details class="info-row">
+        <summary>Scope of each service</summary>
+        <div class="info-label">Each service ends at the scope listed. I don't offer final polishing, proofreading, or line editing. Any further async review or call after a service is complete is booked and paid for separately.</div>
+      </details>
 
-        <details class="info-row">
-          <summary>Scope of each service</summary>
-          <div class="info-label">Each service ends at the scope listed. I don't offer final polishing, proofreading, or line editing. Any further async review or call after a service is complete is booked and paid for separately.</div>
-        </details>
+      <details class="info-row">
+        <summary>Payment, rescheduling and cancellations</summary>
+        <div class="info-label">Full payment is required at the time of booking to reserve your spot. Because I take only a small number of clients each week to give each person dedicated attention, refunds are not provided for change of mind, late cancellations, or missed sessions once a booking is confirmed.</div>
+        <div class="info-label">You may reschedule a session once, free of charge, with at least 24 hours’ notice. The new session must take place (not just be booked) within 30 days of the original session date. Any further change is treated as a late cancellation. For sessions with a draft review, the review is carried over at no extra cost, and the draft is due 72 hours before the new session date.</div>
+        <div class="info-label">Sessions cancelled or rescheduled with less than 24 hours’ notice, or where you arrive more than 15 minutes late, are forfeited. If you arrive late, the session ends at its scheduled time. A rescheduled session not completed within the 30-day window is also forfeited. Notice is measured against the session time shown in the booking confirmation.</div>
+        <div class="info-label">In the unlikely event that I need to cancel or move a session, you may choose between a full refund or a free reschedule at a time that works for you.</div>
+        <div class="info-label">Nothing in this policy affects any statutory consumer rights that cannot be excluded under the laws of your country of residence.</div>
+      </details>
+    </section>
 
-        <details class="info-row">
-          <summary>Payment, rescheduling and cancellations</summary>
-          <div class="info-label">Full payment is required at the time of booking to reserve your spot. Because I take only a small number of clients each week to give each person dedicated attention, refunds are not provided for change of mind, late cancellations, or missed sessions once a booking is confirmed.</div>
-          <div class="info-label">You may reschedule a session once, free of charge, with at least 24 hours’ notice. The new session must take place (not just be booked) within 30 days of the original session date. Any further change is treated as a late cancellation. For sessions with a draft review, the review is carried over at no extra cost, and the draft is due 72 hours before the new session date.</div>
-          <div class="info-label">Sessions cancelled or rescheduled with less than 24 hours’ notice, or where you arrive more than 15 minutes late, are forfeited. If you arrive late, the session ends at its scheduled time. A rescheduled session not completed within the 30-day window is also forfeited. Notice is measured against the session time shown in the booking confirmation.</div>
-          <div class="info-label">In the unlikely event that I need to cancel or move a session, you may choose between a full refund or a free reschedule at a time that works for you.</div>
-          <div class="info-label">Nothing in this policy affects any statutory consumer rights that cannot be excluded under the laws of your country of residence.</div>
-        </details>
-      </section>
-
-    </div>
-  </div>
+  </main>
 
   <custom-footer></custom-footer>
   <script src="https://roxanaakhmetova.com/components/navbar.js"></script>
   <script src="https://roxanaakhmetova.com/components/footer.js"></script>
-
 </body>
 </html>

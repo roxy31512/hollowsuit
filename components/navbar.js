@@ -282,7 +282,7 @@ class CustomNavbar extends HTMLElement {
                 <span class="dropdown-arrow">▼</span>
               </span>
               <div class="dropdown-menu">
-                <a href="/consulting">Policy Consulting</a>
+                <a href="/contact?topic=policy">Policy Consulting</a>
                 <a href="/essay-coaching">Fellowship & Essay Coaching</a>
               </div>
             </div>

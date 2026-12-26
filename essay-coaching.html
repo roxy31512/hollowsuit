@@ -52,16 +52,16 @@
 <style>
   :root{ --ink:#ffffff; --gold:#c8b27a; --grey:#b8b8b8; --hair:rgba(255,255,255,0.18);
     --font-head:'Times New Roman', Times, serif; --font-body:'Times New Roman', Times, serif;
-    --page-max:1200px; --page-pad:40px; --text:1.2rem; }
+    --page-max:1200px; --page-pad:40px; --text:1rem; }
   html{ scroll-behavior:smooth; }
   body{ background:#000; color:var(--ink); margin:0; font-family:var(--font-body); font-size:19px; line-height:1.75; }
   h1,h2{ font-weight:500; letter-spacing:-0.01em; font-family:var(--font-head); }
   .wrap, .hero-inner{ max-width:var(--page-max); margin:0 auto; padding-left:var(--page-pad); padding-right:var(--page-pad); }
   .hero{ position:relative; overflow:hidden; padding:100px 0 40px; }
-  .hero h1{ font-size:clamp(1.9rem, 4vw, 2.8rem); line-height:1.15; margin:32px 0 24px; width:fit-content; max-width:100%; padding-bottom:.6rem; border-bottom:3px solid #e6eefb; }
+  .hero h1{ font-size:2.5rem; line-height:1.2; margin:32px 0 24px; width:fit-content; max-width:100%; padding-bottom:.6rem; border-bottom:3px solid #e6eefb; }
 
   /* one text size for the whole page */
-  main p, .lede, .info-row summary, .info-label, #res li, .testimonial summary, .who{ font-size:var(--text); line-height:1.7; }
+  main p, .lede, .info-row summary, .info-label, #res li, .testimonial summary, .who{ font-size:var(--text); line-height:1.5; }
   main p{ color:#fff; margin:0 0 1.25rem; }
   .lede{ margin:0; }
 
@@ -101,7 +101,7 @@
   .info-label{ margin-bottom:12px; }
   summary:focus-visible{ outline:2px solid var(--gold); outline-offset:3px; }
 
-  @media (max-width:768px){ .wrap, .hero-inner{ padding-left:20px; padding-right:20px; } }
+  @media (max-width:768px){ .wrap, .hero-inner{ padding-left:20px; padding-right:20px; } .hero h1{ font-size:2rem; } }
   /* result: bullets, button, bio spacing */
   #res ul{ list-style:disc; padding-left:1.3em; margin:0 0 1.5rem; }
   #res .book{ display:inline-block; border:1px solid var(--gold); padding:8px 22px; margin:0 12px 12px 0; text-decoration:none; }

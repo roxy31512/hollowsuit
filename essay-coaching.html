@@ -60,6 +60,10 @@
   .hero{ position:relative; overflow:hidden; padding:100px 0 40px; }
   .hero h1{ font-size:2.5rem; line-height:1.2; margin:32px 0 24px; width:fit-content; max-width:100%; padding-bottom:.6rem; border-bottom:3px solid #e6eefb; }
 
+  /* avoid single words left on their own line */
+  h1, h2{ text-wrap:balance; }
+  p, li, summary, td, th, .info-label, .who{ text-wrap:pretty; }
+
   /* one text size for the whole page */
   main p, .lede, .info-row summary, .info-label, #res li, .testimonial summary, .who{ font-size:var(--text); line-height:1.5; }
   main p{ color:#fff; margin:0 0 1.25rem; }
@@ -79,6 +83,15 @@
   #res h2{ font-size:1.5rem; margin:28px 0 12px; }
   #res .book{ color:var(--gold); font-size:var(--text); text-decoration:underline; text-underline-offset:5px; }
   #res button{ font:inherit; background:none; border:0; padding:0; color:#fff; text-decoration:underline; text-underline-offset:4px; cursor:pointer; }
+
+  /* all coaching options chart */
+  .options{ width:100%; border-collapse:collapse; table-layout:fixed; font-size:var(--text); line-height:1.5; }
+  .options th, .options td{ padding:18px 12px; border-bottom:1px solid var(--hair); text-align:left; vertical-align:top; }
+  .options thead th{ color:var(--gold); }
+  .options tbody th{ font-weight:400; }
+  .options span{ display:block; }
+  .options .buy{ display:inline-block; margin-top:8px; color:var(--gold); text-decoration:underline; text-underline-offset:5px; }
+  #options .note{ color:var(--grey); margin:20px 0 0; }
 
   /* testimonial */
   .testimonial blockquote{ margin:0; }
@@ -101,7 +114,16 @@
   .info-label{ margin-bottom:12px; }
   summary:focus-visible{ outline:2px solid var(--gold); outline-offset:3px; }
 
-  @media (max-width:768px){ .wrap, .hero-inner{ padding-left:20px; padding-right:20px; } .hero h1{ font-size:2rem; } }
+  @media (max-width:768px){
+    .wrap, .hero-inner{ padding-left:20px; padding-right:20px; } .hero h1{ font-size:2rem; }
+    /* chart stacks on phones */
+    .options, .options tbody, .options tr, .options th, .options td{ display:block; }
+    .options thead{ display:none; }
+    .options tr{ border-bottom:1px solid var(--hair); padding:16px 0; }
+    .options th, .options td{ border:0; padding:4px 0; }
+    .options tbody th{ color:var(--gold); }
+    .options td[data-label]::before{ content:attr(data-label); display:block; color:var(--grey); }
+  }
   /* result: bullets, button, bio spacing */
   #res ul{ list-style:disc; padding-left:1.3em; margin:0 0 1.5rem; }
   #res .book{ display:inline-block; border:1px solid var(--gold); padding:8px 22px; margin:0 12px 12px 0; text-decoration:none; }
@@ -152,10 +174,10 @@
         "making it stand out":["the parts only you could have written, and getting them up front","making your thesis sharper"]};
       const base="https://cal.com/roxana-akhmetova/";
       const R={
-        fs:{t:"I'd start with a Brainstorm & Strategy session.",p:"You have ideas and experience to draw on, but need help turning them into a compelling application. I'd recommend starting with a conversation about your narrative, eligibility, fit, and what makes your candidacy distinctive.",h:"We'll work on:",l:["Identifying your strongest personal and research narrative.","Clarifying how your experience fits the opportunity.","Finding the central argument your application should make."],price:"45-minute call · $125 USD",links:[["Book your strategy session","fellowship-call"]],q:"Prefer feedback on an existing draft?",go:"fd",g:"Explore the Proposal Deep-Dive"},
+        fs:{t:"I'd start with a Brainstorm & Strategy session.",p:"You have ideas and experience to draw on, but need help turning them into a compelling application. I'd recommend starting with a conversation about your narrative, eligibility, fit, and what makes your candidacy distinctive.",h:"We'll work on:",l:["Identifying your strongest personal and research narrative.","Clarifying how your experience fits the opportunity.","Finding the central argument your application should make."],price:"45-minute call · $135 USD",links:[["Book your strategy session","fellowship-call"]],q:"Prefer feedback on an existing draft?",go:"fd",g:"Explore the Proposal Deep-Dive"},
         fd:{t:"I'd recommend a Deep-Dive Proposal Review.",p:"You already have a draft, so the next step is to examine how effectively it communicates your research, intellectual contribution, and suitability for the opportunity.",h:"What's included:",l:["An annotated review of your draft (up to 2,000 words).","Feedback on your argument, structure, and research contribution.","A 45-minute call to discuss the feedback and next steps."],price:"$375 USD · Optional follow-up review: +$100 USD",links:[["Book your proposal review","fellowship-async-review-and-call"]],q:"Need help with an earlier-stage idea instead?",go:"fs",g:"Explore Brainstorm & Strategy"},
         es:{t:"I'd start with a Strategy & Outline session.",p:"It sounds like you need to strengthen your thinking before moving further into the writing. We'll work on developing a clear thesis and a structure that gives your essay direction.",h:"We'll work on:",l:["Interpreting the essay question.","Developing and refining your central argument.","Building an outline and identifying the evidence you need."],price:"45-minute call · $95 USD",links:[["Book your strategy session","academic-writing-45-minute-call"]],q:"Already have a complete draft? An Essay Deep-Dive may be more useful.",go:"ed",g:"See the Essay Deep-Dive"},
-        ed:{t:"I'd recommend an Essay Deep-Dive.",p:"You have a complete draft and would benefit from detailed feedback on how well your argument comes together.",h:"What's included:",l:["An annotated review of your essay.","Feedback on thesis strength, structure, evidence, and scholarly tone.","A 45-minute call to discuss revisions and priorities."],price:"Pricing by length",links:[["Book your essay review: up to 2,000 words, $165 USD","short-review-and-call"],["2,001–4,000 words, $260 USD","medium-review-and-call"],["4,001–7,000 words, $380 USD","long-review-and-call"]],q:"Still developing your argument?",go:"es",g:"Start with a Strategy & Outline session instead"}
+        ed:{t:"I'd recommend an Essay Deep-Dive.",p:"You have a complete draft and would benefit from detailed feedback on how well your argument comes together.",h:"What's included:",l:["An annotated review of your essay.","Feedback on thesis strength, structure, evidence, and scholarly tone.","A 45-minute call to discuss revisions and priorities."],price:"45-minute call and annotated review · up to 2,000 words $185 · 2,001–4,000 words $285 · 4,001–7,000 words $440 (USD)",links:[["Book your essay review","academic-review-and-call"]],q:"Still developing your argument?",go:"es",g:"Start with a Strategy & Outline session instead"}
       };
       const sent=document.getElementById("sent"), res=document.getElementById("res");
       const opts=list=>'<option value="">choose</option>'+list.map(o=>`<option>${o}</option>`).join("");
@@ -180,8 +202,7 @@
         let links=r.links, price=r.price;
         const tier=LENGTHS.indexOf($("#len").value);
         if(k==="ed" && tier>-1 && tier<3){
-          price="45-minute call and annotated review · "+["$165","$260","$380"][tier]+" USD ("+LENGTHS[tier]+" words)";
-          links=[["Book your essay review",r.links[tier][1]]];
+          price="45-minute call and annotated review · "+["$185","$285","$440"][tier]+" USD ("+LENGTHS[tier]+" words)";
         }
         const crossOk=deep || !(st.rush||st.long);
         res.innerHTML=`<h2>${r.t}</h2>`+
@@ -235,6 +256,37 @@
     })();
     </script>
 
+    <section class="section" id="options">
+      <h2>All coaching options</h2>
+      <table class="options">
+        <colgroup><col style="width:22%"><col style="width:27%"><col style="width:23%"><col style="width:28%"></colgroup>
+        <thead>
+          <tr><td></td><th scope="col">Essay</th><th scope="col">Fellowship</th><th scope="col">What's included</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">45-minute call</th>
+            <td data-label="Essay">$95<a class="buy" href="https://cal.com/roxana-akhmetova/academic-writing-45-minute-call">Book</a></td>
+            <td data-label="Fellowship">$135<a class="buy" href="https://cal.com/roxana-akhmetova/fellowship-call">Book</a></td>
+            <td data-label="What's included"><span>Live sounding board</span><span>and second opinion.</span><span>No written edits.</span></td>
+          </tr>
+          <tr>
+            <th scope="row">Written feedback only</th>
+            <td data-label="Essay"><span>$115 (≤&nbsp;2,000&nbsp;words)</span><span>$195 (2,001–4,000&nbsp;words)</span><span>$315 (4,001–7,000&nbsp;words)</span><a class="buy" href="https://cal.com/roxana-akhmetova/academic-review">Book</a></td>
+            <td data-label="Fellowship"><span>$245</span><span>≤&nbsp;2,000&nbsp;words per</span><span>application packet</span><a class="buy" href="https://cal.com/roxana-akhmetova/async-review">Book</a></td>
+            <td data-label="What's included"><span>Async comments</span><span>on your draft.</span><span>No call.</span></td>
+          </tr>
+          <tr>
+            <th scope="row">Written feedback + 45-minute call</th>
+            <td data-label="Essay"><span>$185 (≤&nbsp;2,000&nbsp;words)</span><span>$285 (2,001–4,000&nbsp;words)</span><span>$440 (4,001–7,000&nbsp;words)</span><a class="buy" href="https://cal.com/roxana-akhmetova/academic-review-and-call">Book</a></td>
+            <td data-label="Fellowship"><span>$375</span><span>≤&nbsp;2,000&nbsp;words per</span><span>application packet</span><a class="buy" href="https://cal.com/roxana-akhmetova/fellowship-async-review-and-call">Book</a></td>
+            <td data-label="What's included"><span>Async comments on your</span><span>draft and a 45-minute call</span><span>for questions.</span></td>
+          </tr>
+        </tbody>
+      </table>
+      <p class="note"><strong>Note:</strong> All prices USD. A call can be rebooked if requested at least 48 hours in advance via email. Written feedback is delivered within 5 business days. All sales are final once I begin commenting on your draft. Written feedback may include comments on argument, structure, clarity, voice, etc., as appropriate; no grammar/spelling revisions and no line-by-line rewriting. The client is responsible for the quality of their final submission to their institution and for confirming that using my services is permitted by the institutional rules that apply to them. I cannot guarantee outcomes (e.g., a certain grade or winning a fellowship).</p>
+    </section>
+
     <section class="section" id="testimonials">
       <h2>Coaching testimonials</h2>
       <div class="testimonial">
@@ -279,7 +331,7 @@
 
       <details class="info-row">
         <summary>Drafts and word limits</summary>
-        <div class="info-label">Drafts must be submitted at least 72 hours before the scheduled call. If it isn't sent in time, the call is rescheduled or converted to a strategy session without an async review. Word limits apply to body text only. For fellowship reviews, the limit is 2,000 words and I stop reading at the limit. For essays, pricing follows the word-count tiers above.</div>
+        <div class="info-label">Drafts must be submitted at least 72 hours before the scheduled call. If it isn't sent in time, the call is rescheduled or converted to a strategy session without an async review. For written feedback only, there is no call, and feedback is delivered within 5 business days of receiving your draft. Word limits apply to body text only. For fellowship reviews, the limit is 2,000 words and I stop reading at the limit. For essays, pricing follows the word-count tiers above.</div>
       </details>
 
       <details class="info-row">
@@ -289,9 +341,9 @@
 
       <details class="info-row">
         <summary>Payment, rescheduling and cancellations</summary>
-        <div class="info-label">Full payment is required at the time of booking to reserve your spot. Because I take only a small number of clients each week to give each person dedicated attention, refunds are not provided for change of mind, late cancellations, or missed sessions once a booking is confirmed.</div>
-        <div class="info-label">You may reschedule a session once, free of charge, with at least 24 hours’ notice. The new session must take place (not just be booked) within 30 days of the original session date. Any further change is treated as a late cancellation. For sessions with a draft review, the review is carried over at no extra cost, and the draft is due 72 hours before the new session date.</div>
-        <div class="info-label">Sessions cancelled or rescheduled with less than 24 hours’ notice, or where you arrive more than 15 minutes late, are forfeited. If you arrive late, the session ends at its scheduled time. A rescheduled session not completed within the 30-day window is also forfeited. Notice is measured against the session time shown in the booking confirmation.</div>
+        <div class="info-label">Full payment is required at the time of booking to reserve your spot. Because I take only a small number of clients each week to give each person dedicated attention, all sales of written feedback are final once I start commenting on your draft. For call-only sessions, refunds are not provided for change of mind, late cancellations, or missed sessions.</div>
+        <div class="info-label">You may reschedule a session once, free of charge, with at least 48 hours’ notice by email. The new session must take place (not just be booked) within 30 days of the original session date. Any further change is treated as a late cancellation. For sessions with a draft review, the review is carried over at no extra cost, and the draft is due 72 hours before the new session date.</div>
+        <div class="info-label">Sessions cancelled or rescheduled with less than 48 hours’ notice, or where you arrive more than 15 minutes late, are forfeited. If you arrive late, the session ends at its scheduled time. A rescheduled session not completed within the 30-day window is also forfeited. Notice is measured against the session time shown in the booking confirmation.</div>
         <div class="info-label">In the unlikely event that I need to cancel or move a session, you may choose between a full refund or a free reschedule at a time that works for you.</div>
         <div class="info-label">Nothing in this policy affects any statutory consumer rights that cannot be excluded under the laws of your country of residence.</div>
       </details>
